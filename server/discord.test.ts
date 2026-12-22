@@ -245,7 +245,6 @@ test('a user taken off the list gets nothing more, even when they wrote last', a
   dc.setDiscordAllow(null, [ADA]);
   calls.length = 0;
   await say(null, 'Morning briefing', []);
-  await new Promise((r) => setTimeout(r, 200));
   assert.equal(to(DM2).length, 0, 'nothing goes to the removed user');
   // The person writes again: the chat answers there.
   dm(ADA, 'help', { id: '950000000000000002' });

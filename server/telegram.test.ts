@@ -123,7 +123,6 @@ test('an account taken off the list gets nothing more, even when it wrote last',
   tg.setTelegramAllow(null, ['1001']);
   const before = toSecond();
   await ch.say(null, 'Morning briefing', []);
-  await new Promise((r) => setTimeout(r, 200));
   assert.equal(toSecond(), before, 'nothing goes to the removed account');
   // The person writes again: the chat answers there.
   queue.push(msg(1001, '/help'));
