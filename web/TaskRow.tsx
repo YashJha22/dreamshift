@@ -320,7 +320,7 @@ export const TaskRow = memo(function TaskRow(p: TaskRowProps) {
             {runAtShort(run!, now)}
           </span>
         )}
-        {t.status === "archived" && <span className="srow-col srow-age" title={tr("Archived")}>{agoShort(t.archivedAt ?? t.updatedAt, now)}</span>}
+        {t.status === "archived" && <span className="srow-col srow-tm"><span className="srow-run" title={tr("Archived")}>{agoShort(t.archivedAt ?? t.updatedAt, now)}</span></span>}
         {((!t.bot && t.status === "archived") || isEndedBot(t)) && !t.channel && !(drawer && !t.bot && t.workflow?.jobs.length) && (
           // Archived chat or Ended Bot row: Restore / Unarchive + More on hover.
           <span className="srow-acts">
